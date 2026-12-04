@@ -267,7 +267,7 @@ class SpeakerPasswordReset(SpeakerViewMixin, ActionConfirmMixin, DetailView):
 
 
 class SpeakerToggleArrived(SpeakerViewMixin, View):
-    permission_required = "person.update_speakerprofile"
+    permission_required = "person.mark_arrived_speakerprofile"
 
     @transaction.atomic
     def post(self, request, event, code):

@@ -82,10 +82,10 @@ SPDX-FileContributor: Florian Mösch
                             {% endif %}
                         </div>
                         <div class="row w-100 ml-3 pr-3 align-items-end justify-content-end gap-2">
+                            {% if can_mark_speaker and submission.state in 'accepted,confirmed' %}
+                                {% include "orga/includes/mark_speakers_arrived.html" with speaker=speaker.speaker %}
+                            {% endif %}
                             {% if can_edit_speakers %}
-                                {% if can_mark_speaker and submission.state in 'accepted,confirmed' %}
-                                    {% include "orga/includes/mark_speakers_arrived.html" with speaker=speaker.speaker %}
-                                {% endif %}
                                 {% if can_send_mails %}
                                     <a
                                         class="btn btn-outline-info"

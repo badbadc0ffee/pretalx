@@ -259,6 +259,8 @@ SPDX-FileContributor: Raphael Michel
                         {% has_perm "event.update_team" request.user request.event as can_change_teams %}
                         {% has_perm "event.update_event" request.user request.event as can_change_settings %}
                         {% has_perm "person.orga_list_speakerprofile" request.user request.event as can_view_speakers %}
+                        {% has_perm "submission.list_tag" request.user request.event as can_list_tags %}
+                        {% has_perm "submission.list_review" request.user request.event as can_list_review %}
                         {% if can_see_orga_area %}
                             <a
                                 class="nav-link {% if url_name == 'event.dashboard' %}active{% endif %}"
@@ -430,12 +432,14 @@ SPDX-FileContributor: Raphael Michel
                                     >
                                         <span>{{ phrases.schedule.sessions }}</span>
                                     </a>
-                                    <a
-                                        href="{{ request.event.orga_urls.tags }}"
-                                        class="nav-link nav-link-second-level{% if 'submissions.tag' in url_name %} active{% endif %}"
-                                    >
-                                        <span>{% translate "Tags" %}</span>
-                                    </a>
+                                    {% if can_list_tags %}
+                                        <a
+                                            href="{{ request.event.orga_urls.tags }}"
+                                            class="nav-link nav-link-second-level{% if 'submissions.tag' in url_name %} active{% endif %}"
+                                        >
+                                            <span>{% translate "Tags" %}</span>
+                                        </a>
+                                    {% endif %}
                                     <a
                                         href="{{ request.event.orga_urls.stats }}"
                                         class="nav-link nav-link-second-level{% if 'submissions.statistics' in url_name %} active{% endif %}"
@@ -504,7 +508,7 @@ SPDX-FileContributor: Raphael Michel
                                         </a>
                                     </div>
                                 </div>
-                            {% else %}
+                            {% elif can_list_review %}
                                 <a
                                     class="nav-link {% if 'reviews.' in url_name %}active{% endif %}"
                                     href="{% url 'orga:reviews.dashboard' event=request.event.slug %}"
