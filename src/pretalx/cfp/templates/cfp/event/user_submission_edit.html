@@ -8,6 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
 {% load form_media %}
 {% load formsets %}
 {% load i18n %}
+{% load l10n %}
 {% load rules %}
 {% load static %}
 
@@ -60,7 +61,24 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
                 {{ phrases.cfp.submission_uneditable }}
             </div>
         {% endif %}
-        {{ form }}
+        {% for field in form.visible_fields %}
+            {% if field.name == "do_not_record" or field.name == "duration" %}
+                <fieldset disabled>
+                    {{ field.as_field_group }}
+                </fieldset>
+                {# Disabled controls are not submitted, so preserve their values separately. #}
+                <input
+                    type="hidden"
+                    name="{{ field.html_name }}"
+                    value="{{ field.value|default_if_none:''|unlocalize }}"
+                >
+            {% else %}
+                {{ field.as_field_group }}
+            {% endif %}
+        {% endfor %}
+        {% for field in form.hidden_fields %}
+            {{ field }}
+        {% endfor %}
         {{ qform }}
         {% if can_edit and resources_enabled %}
             {% include "cfp/includes/submission_resources_form.html" %}
