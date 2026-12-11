@@ -215,6 +215,27 @@ SPDX-License-Identifier: AGPL-3.0-only WITH LicenseRef-Pretalx-AGPL-3.0-Terms
                                     {% translate "Secret public link" %}
                                 </a>
                             {% endif %}
+                            </a>
+                            <a
+                                href="https://fahrplan.events.ccc.de/congress/2026/fahrplan/s/{{ submission.code }}/"
+                                class="dropdown-item"
+                                target="_blank"
+                                role="menuitem"
+                                tabindex="-1"
+                            >
+                                <i class="fa fa-link"></i>
+                                {% translate "Fahrplan link" %}
+                            </a>
+                            <a
+                                href="https://events.ccc.de/congress/2026/hub/s/{{ submission.code }}/"
+                                class="dropdown-item"
+                                target="_blank"
+                                role="menuitem"
+                                tabindex="-1"
+                            >
+                                <i class="fa fa-link"></i>
+                                {% translate "Hub link" %}
+                            </a>
                         </div>
                     </details>
                 {% endif %}
